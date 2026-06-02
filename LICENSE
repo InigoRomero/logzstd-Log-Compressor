@@ -1,0 +1,126 @@
+LICENCIA DE USUARIO FINAL (EULA)
+DE SOFTWARE DE COMPRESIÓN DE LOGS “LOGCOMPRESSOR”
+
+Última actualización: 07/11/2025
+
+IMPORTANTE: LEE ATENTAMENTE ESTE CONTRATO ANTES DE INSTALAR O UTILIZAR EL SOFTWARE.
+
+Al instalar o utilizar el software “LogCompressor” (el “Software”), el Usuario acepta quedar vinculado por los términos de esta Licencia de Usuario Final (“EULA”). Si no aceptas estos términos, no instales ni utilices el Software.
+
+1. DEFINICIONES
+
+1.1. “Software”: el programa de consola de compresión de logs “LogCompressor”, incluyendo cualquier actualización, mejora o corrección de errores que el Licenciante proporcione.
+
+1.2. “Licenciante”: Iñigo Romero Barandiaran, titular de todos los derechos de propiedad intelectual sobre el Software.
+
+1.3. “Usuario”: cualquier persona física o jurídica que instale o utilice el Software.
+
+1.4. “Versión Gratuita”: versión del Software puesta a disposición sin coste de licencia, con funcionalidades y/o limitaciones determinadas por el Licenciante.
+
+1.5. “Versión Founder”: versión de pago del Software, ofrecida en condiciones especiales y promocionales (por ejemplo, precio reducido y/o acceso anticipado a funcionalidades), que otorga al Usuario una licencia de uso por un periodo inicial de un (1) año, y que está diseñada para transformarse, al finalizar dicho periodo inicial, en una licencia sujeta a las condiciones del Plan Estándar vigente en ese momento, salvo que el Licenciante decida prorrogar el periodo promocional de la Versión Founder.
+
+1.6. “Versiones Alpha/Beta”: versiones preliminares, de prueba o en desarrollo del Software, no finales, que pueden contener errores, fallos o funcionalidades incompletas.
+
+1.7. “Logs”: ficheros de registro de programas u otros sistemas, que el Usuario comprime utilizando el Software. El Software está orientado a la compresión de logs “en frío” (logs ya generados, no en tiempo real).
+
+1.8. “Plan Estándar”: cualquier plan de licencia o suscripción de pago de carácter general que el Licenciante ofrezca para LogCompressor una vez definido su modelo comercial definitivo (por ejemplo, suscripción mensual o anual estándar), con las condiciones (precio, periodo de renovación, funcionalidades, etc.) que se indiquen en cada momento en la web oficial o en la oferta comercial correspondiente.
+
+2. CONCESIÓN DE LICENCIA
+
+2.1. El Licenciante concede al Usuario una licencia limitada, revocable, no exclusiva e intransferible para instalar y usar el Software de forma interna, de acuerdo con esta EULA.
+
+2.2. El Software se licencia, no se vende. El Usuario no adquiere ningún derecho de propiedad sobre el Software.
+
+2.3. Esta licencia se concede únicamente para uso interno del Usuario (incluyendo uso personal e interno en su organización), pudiendo utilizarse tanto en entornos de desarrollo como de producción. Queda prohibido ofrecer el Software como servicio a terceros (por ejemplo, integrarlo en una oferta SaaS destinada a terceros) salvo autorización previa y por escrito del Licenciante.
+
+3. VERSIONES DEL SOFTWARE
+
+3.1. Versiones Alpha/Beta  
+(a) Las Versiones Alpha/Beta se proporcionan exclusivamente con fines de prueba y evaluación.  
+(b) Pueden contener errores, pérdida de datos, fallos de funcionamiento o cambios drásticos en sus funcionalidades. El Usuario las utiliza bajo su exclusiva responsabilidad.  
+(c) El Usuario se compromete a no distribuir, copiar ni facilitar acceso a las Versiones Alpha/Beta a terceros sin autorización previa y por escrito del Licenciante.  
+(d) El Licenciante podrá modificar, suspender o retirar en cualquier momento las Versiones Alpha/Beta sin obligación de mantenimiento ni soporte.
+
+3.2. Versión Gratuita  
+(a) La Versión Gratuita se ofrece sin coste de licencia para el Usuario, con las funcionalidades y limitaciones que el Licenciante determine en cada momento (por ejemplo, límites de volumen, rendimiento, características, etc.).  
+
+(b) La Versión Gratuita se concede para uso interno del Usuario, incluyendo entornos personales, profesionales y empresariales, y pudiendo utilizarse tanto en entornos de desarrollo como de producción, siempre que el Software no se ofrezca como servicio a terceros ni se redistribuya a terceros sin autorización previa y por escrito del Licenciante.  
+
+(c) El Licenciante podrá mostrar, limitar, modificar o retirar la Versión Gratuita en cualquier momento.
+
+3.3. Versión Founder  
+(a) La Versión Founder es una modalidad de licencia de pago ofrecida en condiciones especiales y promocionales (por ejemplo, precio reducido y/o acceso anticipado a funcionalidades), con una duración inicial de un (1) año desde la fecha de activación o desde la fecha de concesión de la licencia (lo que se indique en la oferta comercial correspondiente).  
+
+(b) Finalizado el periodo inicial de un (1) año, y salvo que el Licenciante haya comunicado por escrito una prórroga del periodo promocional de la Versión Founder, el acceso al Software continuará, sin interrupción, como licencia sujeta a las condiciones del Plan Estándar vigente en ese momento (incluyendo precio, periodo de renovación y forma de pago), renovándose automáticamente en los términos que se indiquen al Usuario en la contratación, salvo que el Usuario cancele la renovación conforme a las instrucciones de cancelación proporcionadas.  
+
+(c) El Licenciante podrá, a su sola discreción, decidir prorrogar el periodo promocional de la Versión Founder (por ejemplo, ampliando la duración inicial, manteniendo un precio reducido durante más tiempo o aplicando condiciones ventajosas respecto al Plan Estándar), sin que exista obligación de hacerlo ni de mantener dichas condiciones en el futuro.  
+
+(d) La licencia de la Versión Founder es personal e intransferible para el Usuario que la adquiere. No puede revenderse, cederse ni alquilarse a terceros sin autorización previa y por escrito del Licenciante.  
+
+(e) El Licenciante se reserva el derecho a modificar el modelo comercial de LogCompressor en el futuro (nuevas ediciones, suscripciones, etc.). Dichos cambios no afectarán al periodo ya contratado de la Versión Founder, pero sí podrán condicionar las condiciones del Plan Estándar y de las renovaciones posteriores.
+
+4. RESTRICCIONES
+
+El Usuario se compromete a NO:
+
+(a) copiar, distribuir, revender, alquilar, arrendar, prestar, sublicenciar o poner a disposición de terceros el Software, salvo autorización previa y por escrito del Licenciante;
+
+(b) eludir, desactivar o interferir con cualquier medida técnica de protección, sistema de licencia, verificación online o limitación incluida en el Software;
+
+(c) realizar ingeniería inversa, descompilar, desensamblar o intentar obtener el código fuente del Software, salvo en la medida en que la ley española lo permita de forma imperativa y sin posibilidad de pacto en contrario;
+
+(d) modificar el Software ni crear obras derivadas basadas en él;
+
+(e) utilizar el Software para desarrollar productos o servicios que compitan directamente con el Software;
+
+(f) compartir claves de licencia, credenciales o mecanismos de activación con terceros, ni permitir su uso simultáneo en más dispositivos de los autorizados por el Licenciante.
+
+5. LOGS Y RESPONSABILIDAD SOBRE LOS DATOS
+
+5.1. El Software se limita a comprimir logs proporcionados por el Usuario. El Usuario es el único responsable del contenido de dichos logs, así como de contar con las autorizaciones necesarias para tratarlos.
+
+5.2. El Usuario es responsable de realizar copias de seguridad adecuadas de sus logs y datos antes de utilizar el Software. El Licenciante no será responsable de pérdidas de datos derivadas del uso del Software.
+
+5.3. El cumplimiento de cualquier normativa de protección de datos, confidencialidad o seguridad aplicable a los logs recae exclusivamente en el Usuario.
+
+6. PROPIEDAD INTELECTUAL
+
+6.1. El Software, su código, diseño, nombre comercial y demás elementos asociados están protegidos por las leyes de propiedad intelectual e industrial, incluyendo la legislación española y los tratados internacionales aplicables. Todos los derechos pertenecen al Licenciante o a sus licenciantes.
+
+6.2. El Usuario no adquiere ningún derecho de propiedad intelectual sobre el Software ni sobre sus mejoras, salvo la licencia de uso limitada establecida en esta EULA.
+
+7. ACTUALIZACIONES, CAMBIOS Y RETIRADA DE VERSIONES
+
+7.1. El Licenciante podrá, a su discreción, desarrollar actualizaciones, nuevas versiones o parches del Software. Dichas actualizaciones podrán estar sujetas a términos adicionales.
+
+7.2. El Licenciante se reserva el derecho a modificar, suspender o retirar cualquier versión del Software (incluyendo la Versión Gratuita, la Versión Founder, las Versiones Alpha/Beta y, en su caso, los distintos Planes Estándar), siempre respetando los derechos mínimos que sean obligatorios por la ley aplicable.
+
+7.3. Los cambios en las condiciones comerciales (incluyendo precios, características y modalidades de suscripción) podrán aplicarse a futuras renovaciones de licencias o suscripciones, de conformidad con la legislación aplicable y con la información que se proporcione al Usuario con la antelación legalmente exigida, en su caso.
+
+8. GARANTÍA Y LIMITACIÓN DE RESPONSABILIDAD
+
+8.1. Salvo que la ley aplicable exija lo contrario, el Software se proporciona “TAL CUAL” (“AS IS”), sin garantías de ningún tipo, expresas o implícitas, incluyendo, sin limitación, garantías de idoneidad para un propósito particular, ausencia de errores, compatibilidad o funcionamiento ininterrumpido.
+
+8.2. En ningún caso el Licenciante será responsable frente al Usuario por daños indirectos, especiales, incidentales, punitivos o consecuenciales (incluyendo, sin limitación, pérdida de beneficios, pérdida de datos, interrupción de negocio o daños derivados del uso o imposibilidad de uso del Software), incluso si el Licenciante ha sido advertido de la posibilidad de tales daños.
+
+8.3. La responsabilidad total acumulada del Licenciante por cualquier reclamación relacionada con el Software se limitará, en todo caso, al importe efectivamente pagado por el Usuario por la licencia correspondiente del Software durante los doce (12) meses anteriores al hecho que dio lugar a la reclamación, o, si se trata de la Versión Gratuita o de Versiones Alpha/Beta, a cero (0) euros.
+
+9. RESOLUCIÓN
+
+9.1. Esta EULA estará en vigor mientras el Usuario utilice el Software y mantenga una licencia o suscripción válida conforme a los términos aplicables (incluyendo, en su caso, la Versión Founder y/o el Plan Estándar).
+
+9.2. El Licenciante podrá resolver esta EULA de forma inmediata si el Usuario incumple cualquiera de sus términos. En tal caso, el Usuario deberá cesar inmediatamente el uso del Software y eliminar todas las copias en su posesión.
+
+9.3. En el caso de licencias o suscripciones con duración limitada o periodos de renovación (incluyendo la Versión Founder y cualquier Plan Estándar basado en suscripción), esta EULA se considerará resuelta respecto de dicha licencia si el Usuario no renueva, cancela o deja de abonar las cantidades debidas en el plazo establecido, o si el Licenciante decide no renovar de conformidad con la legislación aplicable. En tal caso, el Usuario deberá dejar de utilizar el Software y eliminar todas las copias en su posesión correspondientes a dicha licencia.
+
+9.4. El Usuario podrá dejar de utilizar el Software en cualquier momento; no obstante, ello no implicará devolución de importes ya abonados, salvo que así lo exija la ley aplicable.
+
+10. LEY APLICABLE Y JURISDICCIÓN
+
+10.1. Esta EULA se regirá e interpretará de conformidad con las leyes de España.
+
+10.2. Para cualquier conflicto relacionado con esta EULA o con el uso del Software, las partes se someten, con renuncia expresa a cualquier otro fuero que pudiera corresponderles, a los juzgados y tribunales de Madrid (España), salvo que la ley aplicable establezca un fuero imperativo distinto.
+
+11. ACEPTACIÓN
+
+Al instalar, copiar o utilizar el Software, el Usuario reconoce haber leído, entendido y aceptado íntegramente los términos de esta EULA.
