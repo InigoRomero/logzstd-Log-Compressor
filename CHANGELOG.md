@@ -6,6 +6,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-10
+
+### Added
+
+- **One file to install.** The compression dictionary and the web viewer are now built into the binary, so `logcompressor` is the only file you need. A `global.dict` left next to the binary by an earlier install is ignored and can be deleted. Releases still include `global.dict` so older install instructions keep working, but nothing needs it.
+- Archives record which dictionary they were compressed with. Reading blocks compressed with a dictionary this version does not have now fails with a clear error and exit code 1 (`N of M blocks were compressed with an unknown dictionary (id 0x…)`), instead of returning wrong or no results.
+- `--dict <FILE>` (or `LOGCOMPRESSOR_DICT=<FILE>`) on `compress`, `search` and `serve`, for advanced users with their own Zstd dictionary: `compress` uses it instead of the built-in one, and `search`/`serve` can read archives made with it as well as the usual ones.
+- `serve --no-open` starts the viewer without opening a browser.
+- **New-version notice.** With telemetry on, a run prints one line to stderr when a newer release exists, at most once a day and only when stderr is a terminal: `logcompressor 0.3.0 is available (you have 0.2.0): <link>`. It never touches stdout and needs no extra request. `logcompressor telemetry status` shows the latest release seen. Details in [PRIVACY.md](PRIVACY.md#new-version-notice).
+
+### Changed
+
+- The `Using configuration: …` line is now printed to stderr instead of stdout, for every command.
+- `--help` placeholders are now in English (`search --from <START> --to <END>`, `-e <PATTERN>`, `config [TARGET]`).
+- `compress --help` no longer lists a separate `--threads`: it is the global `--threads` option, which `compress` already used.
+
+### Fixed
+
+- **`serve` showed a 404 page instead of the viewer** when installed from a release, because the viewer page was not shipped. It is now built in and served at `http://127.0.0.1:8081/` (`/template.html` still works).
+- **`search` could silently miss matching lines.** Earlier versions skipped whole blocks based on an index that only knew a block's template words and its first 50 lines. As a result, phrases (`"connection refused"`), values that vary per line (`db7`, IDs, IPs) and partial words returned nothing, and `--from`/`--to`, `--level` and field filters missed lines past the 50th line of a template. The index now covers every line, and a block is skipped only when it certainly has no match: `search` returns exactly what a full scan would.
+- Archives written by 0.2 and earlier are still searched, and now completely, but their index can no longer be trusted to skip blocks, so every block is decompressed. Compress the original logs again to get the faster index. New archives cannot be read by 0.2.
+- A `compress` run that fails or is interrupted (Ctrl-C) no longer leaves a half-written run directory that `search` then reads. Runs are written to `<timestamp>.partial/` and renamed when complete; `search` ignores `*.partial` directories, which are safe to delete. Two runs that finish in the same second now get separate directories (`<timestamp>-2/`) instead of sharing one.
+- `search` no longer hides blocks it could not read. If a block's index is missing or damaged, or the block itself is damaged, it still prints the results it found, lists the skipped blocks on stderr and exits with code 1 (`N of M blocks could not be searched`), instead of exiting with 0. Warnings no longer use emojis.
+- `compress` no longer aborts on input that is not valid UTF-8 (Latin-1 text, stray binary bytes). Lines are stored byte for byte as they were read; `search` matches and prints them with invalid bytes shown as `�`.
+- `search --stdout` now writes only NDJSON to stdout, so it can be piped into `jq` and other tools (the first line used to be `Using configuration: …`).
+
 ## [0.2.0] — 2026-12-10
 
 ### Added

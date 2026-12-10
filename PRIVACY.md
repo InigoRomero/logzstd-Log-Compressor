@@ -15,6 +15,16 @@ Starting with v0.2.0, `logcompressor` sends anonymous usage statistics. This pag
 - It never prints to stdout, never changes the exit code and never slows the command down: the program waits at most 200 ms for the upload when it exits, then gives up. Network errors are ignored silently and the events stay queued (at most 100; older ones are dropped).
 - `generate` and `telemetry` send nothing.
 
+## New-version notice
+
+When telemetry is on, the server's reply to an upload includes the latest released version number, and `logcompressor` saves it in `telemetry.json`. If it is newer than the version you run, a later run prints one line to stderr, at most once a day:
+
+```
+logcompressor 0.3.0 is available (you have 0.2.0): https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest
+```
+
+It is never printed to stdout, nor when stderr is not a terminal (pipes, scripts, CI). It needs no extra request and sends nothing extra: it rides on the upload described above. With telemetry off there is no upload, so there is no notice either.
+
 ## What is collected
 
 One event per command, with these fields and nothing else:
@@ -102,7 +112,7 @@ Telemetry keeps two files next to the `logcompressor` settings (`config-state.js
 | macOS / Linux | `~/.config/logzstd-cli/` (or `$XDG_CONFIG_HOME/logzstd-cli/`) |
 | Windows | `%APPDATA%\logzstd-cli\` |
 
-- `telemetry.json`: your random `installId` and whether telemetry is on.
+- `telemetry.json`: your random `installId`, whether telemetry is on, and the latest version the server reported (with when it was received and when the notice was last shown).
 - `telemetry-queue.ndjson`: events not sent yet, one JSON object per line.
 
 `LOGZSTD_STATE_DIR` or `LOGZSTD_STATE_FILE` move them along with the settings. `logcompressor telemetry status` prints their exact paths.

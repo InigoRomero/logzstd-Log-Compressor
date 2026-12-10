@@ -28,7 +28,6 @@ A guided tour through `logcompressor`, from installing it to running advanced se
 You need:
 
 - `logcompressor` installed and on your `$PATH`. If not, follow [INSTALL.md](INSTALL.md) first — it takes 2 minutes.
-- A `global.dict` file sitting next to the binary.
 - A text log file to play with. If you don't have one handy, generate one:
 
    ```bash
@@ -329,11 +328,11 @@ logcompressor serve --port 8081
 You'll see:
 
 ```
-Local HTTP server ready at http://127.0.0.1:8081/template.html
+Local HTTP server ready at http://127.0.0.1:8081/
 Search directory: "logs/compressed/demo"
 ```
 
-It auto-opens your browser. If it doesn't, navigate manually to `http://127.0.0.1:8081/template.html`.
+It auto-opens your browser. If it doesn't, navigate manually to `http://127.0.0.1:8081/`. On a machine without a browser, add `--no-open`.
 
 ### 7.2 What you get
 

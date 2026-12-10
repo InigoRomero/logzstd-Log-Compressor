@@ -50,8 +50,6 @@ Every release publishes signed, ready-to-run binaries on the [GitHub Releases pa
 mkdir -p ~/.local/bin && \
   curl -L -o ~/.local/bin/logcompressor \
     https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-macos-arm64 && \
-  curl -L -o ~/.local/bin/global.dict \
-    https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict && \
   chmod +x ~/.local/bin/logcompressor && \
   xattr -d com.apple.quarantine ~/.local/bin/logcompressor 2>/dev/null; \
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && \
@@ -65,8 +63,6 @@ logcompressor --help
 mkdir -p ~/.local/bin && \
   curl -L -o ~/.local/bin/logcompressor \
     https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-macos-x86_64 && \
-  curl -L -o ~/.local/bin/global.dict \
-    https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict && \
   chmod +x ~/.local/bin/logcompressor && \
   xattr -d com.apple.quarantine ~/.local/bin/logcompressor 2>/dev/null; \
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && \
@@ -80,8 +76,6 @@ logcompressor --help
 mkdir -p ~/.local/bin && \
   curl -L -o ~/.local/bin/logcompressor \
     https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-linux-x86_64 && \
-  curl -L -o ~/.local/bin/global.dict \
-    https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict && \
   chmod +x ~/.local/bin/logcompressor && \
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && \
   exec $SHELL
@@ -94,13 +88,12 @@ logcompressor --help
 $InstallDir = "$env:LOCALAPPDATA\Programs\logcompressor"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 Invoke-WebRequest -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-windows-x86_64.exe" -OutFile "$InstallDir\logcompressor.exe"
-Invoke-WebRequest -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict" -OutFile "$InstallDir\global.dict"
 $user = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($user -notlike "*$InstallDir*") { [Environment]::SetEnvironmentVariable("Path", "$user;$InstallDir", "User") }
 Write-Host "Installed to $InstallDir. Open a new terminal and run: logcompressor --help"
 ```
 
-> The CLI looks for `global.dict` next to its own executable, so both files must live in the same folder.
+> `logcompressor` is a single file: the compression dictionary and the web viewer are built in. Nothing else needs to sit next to it.
 
 For a step-by-step walkthrough (uninstall, troubleshooting, custom install paths) see [INSTALL.md](INSTALL.md).
 
@@ -168,17 +161,6 @@ Need more control? See the [tutorial](TUTORIAL.md#9-lesson-8--writing-a-config-f
 | Release notes | [CHANGELOG.md](CHANGELOG.md) |
 
 ## Troubleshooting
-
-<details>
-<summary><strong>The CLI complains about a missing <code>global.dict</code></strong></summary>
-
-The dictionary must sit next to the executable, not next to your config. Copy it once after installing:
-
-```bash
-cp global.dict $(dirname "$(which logcompressor)")/
-```
-
-</details>
 
 <details>
 <summary><strong>Web viewer shows <em>"Found N events"</em> but rows are empty</strong></summary>

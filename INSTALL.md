@@ -1,6 +1,6 @@
 # Installation guide
 
-`logcompressor` ships as a single executable plus a small `global.dict` file. Pick the section for your platform — the one-liner in [README.md](README.md) is enough for most people; this guide expands every step in case something doesn't go smoothly.
+`logcompressor` ships as a single executable: the compression dictionary and the web viewer are built in. Pick the section for your platform — the one-liner in [README.md](README.md) is enough for most people; this guide expands every step in case something doesn't go smoothly.
 
 > **Where do the binaries live?** Every release publishes them as assets on the [GitHub Releases page](https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest).
 
@@ -18,9 +18,6 @@ mkdir -p ~/.local/bin
 #   Intel                       → logcompressor-macos-x86_64
 curl -L -o ~/.local/bin/logcompressor \
   https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-macos-arm64
-
-curl -L -o ~/.local/bin/global.dict \
-  https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict
 
 chmod +x ~/.local/bin/logcompressor
 
@@ -41,8 +38,6 @@ Same as above but use `/usr/local/bin` instead of `~/.local/bin`. You'll need `s
 ```bash
 sudo curl -L -o /usr/local/bin/logcompressor \
   https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-macos-arm64
-sudo curl -L -o /usr/local/bin/global.dict \
-  https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict
 sudo chmod +x /usr/local/bin/logcompressor
 sudo xattr -d com.apple.quarantine /usr/local/bin/logcompressor 2>/dev/null || true
 
@@ -85,10 +80,6 @@ Invoke-WebRequest `
   -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-windows-x86_64.exe" `
   -OutFile "$InstallDir\logcompressor.exe"
 
-Invoke-WebRequest `
-  -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict" `
-  -OutFile "$InstallDir\global.dict"
-
 # Add the install folder to the user PATH (persistent)
 $user = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($user -notlike "*$InstallDir*") {
@@ -109,7 +100,6 @@ $InstallDir = "$env:ProgramFiles\logcompressor"
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
 Invoke-WebRequest -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-windows-x86_64.exe" -OutFile "$InstallDir\logcompressor.exe"
-Invoke-WebRequest -Uri "https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict" -OutFile "$InstallDir\global.dict"
 
 # Add to the system PATH
 $machine = [Environment]::GetEnvironmentVariable("Path", "Machine")
@@ -133,9 +123,6 @@ mkdir -p ~/.local/bin
 
 curl -L -o ~/.local/bin/logcompressor \
   https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/logcompressor-linux-x86_64
-curl -L -o ~/.local/bin/global.dict \
-  https://github.com/InigoRomero/logzstd-Log-Compressor/releases/latest/download/global.dict
-
 chmod +x ~/.local/bin/logcompressor
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 exec $SHELL
@@ -195,7 +182,7 @@ logcompressor search "error" --level ERROR
 logcompressor serve --port 8081
 ```
 
-Open <http://127.0.0.1:8081/template.html> to browse the results. For a full walkthrough see [TUTORIAL.md](TUTORIAL.md).
+Open <http://127.0.0.1:8081/> to browse the results. For a full walkthrough see [TUTORIAL.md](TUTORIAL.md).
 
 ---
 
@@ -203,14 +190,16 @@ Open <http://127.0.0.1:8081/template.html> to browse the results. For a full wal
 
 Re-run the same install one-liner from [README.md](README.md). It overwrites the binary in place; your configs and compressed archives are untouched.
 
+Upgrading from 0.2 or earlier? The `global.dict` file next to the binary is no longer used and can be deleted.
+
 ## Uninstall
 
 ### macOS
 
 ```bash
-rm "$HOME/.local/bin/logcompressor" "$HOME/.local/bin/global.dict"
+rm "$HOME/.local/bin/logcompressor"
 # Or, if you used the system-wide install:
-sudo rm /usr/local/bin/logcompressor /usr/local/bin/global.dict
+sudo rm /usr/local/bin/logcompressor
 ```
 
 ### Windows (PowerShell)
@@ -243,17 +232,6 @@ Remove-Item "$env:ProgramFiles\logcompressor" -Recurse -Force
    $env:PATH -split ';'                                # Windows PowerShell
    ```
 3. If missing, re-run the `PATH` step from the matching install section above.
-
-### `"<dir>/global.dict" was not found`
-
-The dictionary lives next to the binary, not next to your config. Make sure both files share a folder:
-
-```bash
-ls "$(dirname "$(which logcompressor)")"
-# Should list: logcompressor  global.dict
-```
-
-If `global.dict` is missing, run only the dictionary download line from the install script.
 
 ### macOS Gatekeeper still complains after `xattr -d`
 
