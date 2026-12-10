@@ -51,6 +51,8 @@ logcompressor --help
 
 `/usr/local/bin` is on the default `PATH`, so no shell config edits are needed.
 
+> Telemetry: `logcompressor` sends anonymous usage statistics ([PRIVACY.md](PRIVACY.md)). Turn them off with `logcompressor telemetry off`.
+
 ### Which Mac do I have?
 
 ```bash
@@ -116,6 +118,8 @@ if ($machine -notlike "*$InstallDir*") {
 }
 ```
 
+> Telemetry: `logcompressor` sends anonymous usage statistics ([PRIVACY.md](PRIVACY.md)). Turn them off with `logcompressor telemetry off`.
+
 ### "Windows protected your PC" (SmartScreen)
 
 The first run can be blocked by SmartScreen. Click **More info → Run anyway**, or right-click the file → **Properties** → tick **Unblock** → OK.
@@ -140,6 +144,8 @@ logcompressor --help
 ```
 
 The Linux binary is statically linked (musl), so it runs on any x86_64 distribution without extra dependencies.
+
+> Telemetry: `logcompressor` sends anonymous usage statistics ([PRIVACY.md](PRIVACY.md)). Turn them off with `logcompressor telemetry off`.
 
 ---
 
@@ -217,7 +223,7 @@ Remove-Item "$env:ProgramFiles\logcompressor" -Recurse -Force
 
 ### Clean residual state (both platforms)
 
-`logcompressor` persists the path of your active config so subsequent commands remember it. To remove it completely:
+`logcompressor` persists the path of your active config so subsequent commands remember it, and keeps its telemetry settings and queue in the same folder. To remove them completely:
 
 - **macOS / Linux**: `rm -rf ~/.config/logzstd-cli`
 - **Windows**: `Remove-Item "$env:APPDATA\logzstd-cli" -Recurse -Force`

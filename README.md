@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="#download"><img alt="Latest release" src="https://img.shields.io/badge/release-v0.1.0-blue.svg"></a>
+  <a href="#download"><img alt="Latest release" src="https://img.shields.io/badge/release-v0.2.0-blue.svg"></a>
   <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-EULA-lightgrey.svg"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-success.svg">
   <img alt="Built with Rust" src="https://img.shields.io/badge/built%20with-Rust-orange.svg">
@@ -239,6 +239,12 @@ Memory stays bounded regardless of input size thanks to the streaming compressor
 5. **Search** consults `.zidx` files first to skip entire blocks that cannot possibly match, then streams matches out — yielding sub-second latency on multi-gigabyte archives.
 
 A bounded LRU pool of 512 live encoders guarantees memory stays flat even if a log produces thousands of distinct templates.
+
+## Telemetry
+
+From v0.2.0, `logcompressor` sends anonymous usage statistics (command, success or error, time and size ranges) so its one maintainer can see whether it works and on which platforms. It never sends paths, file names, search queries or log contents, and the first run only shows a notice. See [PRIVACY.md](PRIVACY.md) for every field.
+
+Turn it off with `logcompressor telemetry off` (or `DO_NOT_TRACK=1`).
 
 ## License
 

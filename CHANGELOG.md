@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-10
+
+### Added
+
+- **Anonymous, opt-out usage telemetry.** Each `compress`, `search`, `serve` and `config` run records its command, success or error category, and time and size ranges; never paths, file names, queries or log contents. The first run only shows a notice and sends nothing. Uploads happen in the background and never slow a command down or change its exit code. Turn it off with `logcompressor telemetry off`, `LOGCOMPRESSOR_TELEMETRY=0` or `DO_NOT_TRACK=1`. Details in [PRIVACY.md](PRIVACY.md).
+- **`telemetry` subcommand.** `logcompressor telemetry status | on | off` shows or changes the telemetry setting.
+
+### Changed
+
+- A missing `global.dict` next to the binary is now an error: `compress` exits with code 1 instead of printing a message and exiting with 0, so scripts and CI notice the failure.
+
+## [0.1.0] — 2026-06-02
+
+Initial public release: `config`, `compress`, `search`, `serve`, `generate` subcommands; Zstd-with-dictionary streaming compression; bloom-filtered block indexes; embedded web viewer.
+
 ### Added
 
 - **Universal tokenizer.** A token is now considered a variable if it contains at least one digit *or* matches a regex declared in `parse_rules.variables`. Eliminates the previous "one template per timestamp / decimal / UUID variant" failure mode.
@@ -24,9 +39,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `Tokenizer` is now constructed from the active `LogzstdConfig` (`Tokenizer::from_config`). The previous parameter-less constructor is preserved for tests via `Default`.
 - Compressed block filenames may now carry a `_partN` suffix when the encoder pool rotates a long-running template. `search` recognises and joins them transparently.
 
-## [0.1.0] — 2026-04-?? (baseline)
-
-Initial public surface: `config`, `compress`, `search`, `serve`, `generate` subcommands; Zstd-with-dictionary streaming compression; bloom-filtered block indexes; embedded web viewer.
-
-[Unreleased]: https://github.com/InigoRomero/logzstd-Log-Compressor/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/InigoRomero/logzstd-Log-Compressor/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/InigoRomero/logzstd-Log-Compressor/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/InigoRomero/logzstd-Log-Compressor/releases/tag/v0.1.0
