@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-11
+
+### Added
+
+- **`decompress`: get the original log back, byte for byte.** `logcompressor decompress app.lzar` writes `app.log` next to the archive; `-o FILE` writes elsewhere and `-o -` streams to stdout (`logcompressor decompress app.lzar -o - | grep timeout`). Line endings, blank lines, bytes that are not UTF-8 and a missing final newline all come back exactly as they were. The result is checked against a checksum of the original stored in the archive; if it does not match, the command fails with exit code 1 and the partial output is deleted. An existing file is never overwritten unless you pass `--force`. Memory use stays bounded whatever the size of the log.
+- **`verify`: check archives without writing anything.** `logcompressor verify archives/*.lzar` checks every checksum in each archive and rebuilds each log in memory to compare it with the original's checksum, then prints `OK` or `FAILED` per archive and exits with 1 if any failed (handy in cron or CI after archiving). `--quick` skips the rebuild.
+- **`info`: what an archive holds.** Original and compressed size, ratio, line and template counts, time range, format and app version, dictionary. `--templates N` also lists the N templates with the most lines; `--json` prints the same as one JSON object.
+- `decompress`, `verify` and `info` read everything they need from the archive, so they work without an active configuration and do not print `Using configuration: …`. They exit with 0 on success and 1 on any error. They do not send telemetry.
+
+### Changed
+
+- **One file per `compress` run.** `compress` now writes a single archive, `<input-name>.lzar`, in the output directory (`app.log` → `app.lzar`; `app-2.lzar`, `app-3.lzar`, … if the name is taken, so nothing is ever overwritten) instead of a timestamped folder with two files per log template. It is one thing to copy, move, share or delete, and small logs take far less disk space (often half).
+- The archive now also records the original line order, so the original log can be rebuilt byte for byte with `decompress`, and checksums for every part of it, so damage is detected instead of silently returning fewer results. On logs with a very irregular line order this makes archives somewhat larger (about 6 % on our synthetic benchmark; under 1 % on real AWS Lambda logs).
+- The reported compressed size and space savings are now those of the whole archive file, index included.
+- **Logs with thousands of distinct message templates compress fast and well.** Frequent templates still get grouped on their own; rare ones now share a few larger groups instead of being cut into tiny pieces. On a 1 GB log with 20,000 templates, `compress` goes from about 10 minutes to 16 seconds, the archive from 755 MB to 164 MB (84.7 % saved instead of 29.7 %), and `decompress` from 83 seconds and 3.3 GB of memory to 1.5 seconds and 235 MB. Logs with fewer than about 450 templates are compressed exactly as before.
+- `decompress`, `verify` and `info` no longer load the parts of the archive index that only `search` uses, so they start faster and need less memory on large archives.
+- Each archive keeps a copy of the configuration it was written with (without the output directory) and the input file's name (without its directory). `search` reads each archive with its own configuration, so changing or switching the active configuration no longer affects archives you already have.
+- `search` and `serve` read every `.lzar` archive in the output directory and below it. A run interrupted by Ctrl-C or a crash leaves an `<name>.lzar.partial` file, which is never read and is safe to delete.
+
+### Compatibility
+
+- Archives written by 0.x (timestamped folders of `.lzstd` and `.zidx` files) are still searched by `search` and `serve`, alone or in the same output directory as new `.lzar` archives. They cannot be decompressed, verified or described by `info`, because 0.x did not record the line order: those commands say so and exit with 1. Compress the original logs again to get an archive that can. Archives written by this release cannot be read by 0.x.
+
 ## [0.3.0] — 2026-12-10
 
 ### Added

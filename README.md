@@ -28,6 +28,7 @@ Point it at a folder of logs, give it a JSON config describing your log shape, a
 - 🌐 **Built-in web viewer** — pivot, filter and inspect matches directly in the browser.
 - 🧩 **Universal tokenizer** — works on any text log (CloudWatch, nginx, k8s, Postgres, JVM, custom) without per-format adapters.
 - 🔒 **Bounded memory** — handles 100GB+ files with a fixed memory ceiling.
+- ♻️ **Lossless** — `decompress` gives back the original file byte for byte, checked against a checksum.
 
 ## Why use it?
 
@@ -39,6 +40,7 @@ Point it at a folder of logs, give it a JSON config describing your log shape, a
 | JSON output for pipelines | ✅ | ❌ | partial |
 | Web UI for triage | ✅ | ❌ | ❌ |
 | Bounded memory on huge files | ✅ | ✅ | ✅ |
+| Original file back, byte for byte | ✅ | ✅ | n/a |
 
 ## Download
 
@@ -113,6 +115,12 @@ logcompressor search "." --level ERROR --level WARN
 
 # 4) Open the web viewer
 logcompressor serve --port 8081
+
+# 5) Inspect, check or restore an archive
+logcompressor info logs/compressed/myapp/app.lzar --templates 10
+logcompressor verify logs/compressed/myapp/*.lzar
+logcompressor decompress logs/compressed/myapp/app.lzar -o app.log
+logcompressor decompress logs/compressed/myapp/app.lzar -o - | grep timeout
 ```
 
 A real-world example with AWS Lambda CloudWatch logs (1.1 MB, 10k records):
@@ -217,8 +225,8 @@ Memory stays bounded regardless of input size thanks to the streaming compressor
 1. **Parse** the timestamp out of each line using the regex you provide.
 2. **Tokenize** the rest with configurable delimiters; any token containing at least one digit (or matching a custom regex) becomes a `{}` placeholder.
 3. **Group** lines by the resulting template hash — `Duration: 12.09 ms` and `Duration: 19.01 ms` collapse to the same group.
-4. **Stream-compress** each group through Zstd with a shared dictionary, writing a `<hash>_<run-id>.txt.lzstd` block and a small `.zidx` sidecar containing min/max timestamp, level, and metadata samples.
-5. **Search** consults `.zidx` files first to skip entire blocks that cannot possibly match, then streams matches out — yielding sub-second latency on multi-gigabyte archives.
+4. **Stream-compress** each group through Zstd with a shared dictionary into a single `<input-name>.lzar` archive, which also holds the original line order, a per-block index (time range, levels, field values, text filter) and checksums.
+5. **Search** consults the index first to skip entire blocks that cannot possibly match, then streams matches out — yielding sub-second latency on multi-gigabyte archives.
 
 A bounded LRU pool of 512 live encoders guarantees memory stays flat even if a log produces thousands of distinct templates.
 

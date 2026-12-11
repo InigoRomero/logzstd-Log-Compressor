@@ -19,7 +19,8 @@ A guided tour through `logcompressor`, from installing it to running advanced se
 8. [Lesson 7 — Working with multiple log types](#8-lesson-7--working-with-multiple-log-types)
 9. [Lesson 8 — Writing a config for a new log shape](#9-lesson-8--writing-a-config-for-a-new-log-shape)
 10. [Lesson 9 — Tuning for big files](#10-lesson-9--tuning-for-big-files)
-11. [Cheatsheet](#11-cheatsheet)
+11. [Lesson 10 — Inspecting, checking and restoring archives](#11-lesson-10--inspecting-checking-and-restoring-archives)
+12. [Cheatsheet](#12-cheatsheet)
 
 ---
 
@@ -49,7 +50,7 @@ Verify the CLI is reachable:
 logcompressor --help
 ```
 
-You should see a list of subcommands: `config`, `compress`, `search`, `serve`, `help`.
+You should see a list of subcommands: `config`, `compress`, `search`, `decompress`, `verify`, `info`, `serve`, `telemetry`, `help`.
 
 ## 2. Lesson 1 — Your first compression
 
@@ -107,30 +108,26 @@ Detected 60 log templates.
 
 Total original size:     0.85 MB | Compressed:     0.09 MB | Space savings: 89.41%
 Compression finished in 38.21ms
-Blocks and metadata saved under "/abs/path/logs/compressed/demo/2026-05-12_15-04-22"
+Archive saved to "/abs/path/logs/compressed/demo/demo.lzar"
 ```
 
 What just happened:
 
 - **60 log templates** were extracted. The tokenizer collapsed all lines that differ only in their `user_id` / timestamp / level value into a few shared templates.
-- The data was Zstd-compressed using a shared dictionary, producing one `.lzstd` file per template plus a small `.zidx` sidecar.
-- Everything landed in `config.output/<timestamp>/`. Each `compress` run creates its own subfolder; nothing is overwritten.
+- The data was Zstd-compressed using a shared dictionary into a single archive file, together with a search index and the original line order.
+- The archive is `config.output/<input name>.lzar`. Compressing the same file again creates `demo-2.lzar`, `demo-3.lzar`, …; nothing is overwritten.
 
 ### 2.3 Inspect the output
 
 ```bash
-ls logs/compressed/demo/2026-05-12_15-04-22/ | head
+ls logs/compressed/demo/
 ```
 
 ```
-3a1f...e2_1747487062123.txt.lzstd
-3a1f...e2_1747487062123.zidx
-a9b4...c1_1747487062123.txt.lzstd
-a9b4...c1_1747487062123.zidx
-...
+demo.lzar
 ```
 
-You'll never have to read those files directly. `search` does it for you.
+One file per `compress` run: copy it, move it or attach it to a ticket as is. `search` reads every `.lzar` file in `config.output` (and below it).
 
 ## 3. Lesson 2 — Basic search
 
@@ -165,7 +162,7 @@ Each match looks like this:
 
 ```json
 {
-  "path": "/abs/.../3a1f...e2_174.....txt.lzstd",
+  "path": "/abs/path/logs/compressed/demo/demo.lzar",
   "line": "2026-05-12T15:01:05 [ERROR] (auth-service) user_id: 2834 - Session expired",
   "metadata": {
     "timestamp": "2026-05-12T15:01:05",
@@ -524,7 +521,61 @@ logcompressor search "ERROR" --output /tmp/errors.json
 jq 'length' /tmp/errors.json
 ```
 
-## 11. Cheatsheet
+## 11. Lesson 10 — Inspecting, checking and restoring archives
+
+An archive is not a one-way street: everything you compress can be described, checked and turned back into the original file. None of these commands needs the active configuration (the archive carries its own copy), and none of them changes the archive.
+
+### 11.1 What is in an archive: `info`
+
+```bash
+logcompressor info logs/compressed/demo/demo.lzar --templates 3
+```
+
+```
+Archive:      logs/compressed/demo/demo.lzar
+Format:       1.0 (written by logcompressor 0.4.0 on 2026-12-10T16:32:22Z)
+Source:       demo.log
+Size:         253,293 bytes (253.29 KB) -> 137,039 bytes (137.04 KB) (1.85x, 45.90% saved)
+Lines:        3,000
+Templates:    301 (301 streams, 301 blocks)
+Time range:   2025-10-01T00:05:50Z -> 2025-10-29T22:26:24Z
+Dictionary:   0x68b0d443
+Line order:   recorded (can be decompressed)
+
+Top 3 templates by lines:
+       lines           bytes  template
+          18           1,476  [DEBUG] (user-service) user_id: {} - Order shipment delayed
+          17           1,445  [DEBUG] (payment-gateway) user_id: {} - Background job started
+          17           1,309  [DEBUG] (user-service) user_id: {} - New order created
+```
+
+`--templates N` is a quick way to get to know a log you have never seen: the templates with the most lines are usually the noise you want to filter out, or the errors you are looking for. Times are in UTC. Add `--json` to get the same as one JSON object, e.g. `logcompressor info demo.lzar --json | jq .line_count`.
+
+### 11.2 Is it intact? `verify`
+
+```bash
+logcompressor verify logs/compressed/demo/*.lzar
+```
+
+```
+OK      logs/compressed/demo/demo.lzar (3,000 lines, 301 blocks, 253,293 bytes rebuilt and matched)
+```
+
+`verify` checks every checksum in each archive and rebuilds the log in memory to compare it with the checksum of the original, without writing anything. A damaged or truncated archive prints `FAILED` and the reason; the command checks the remaining archives and then exits with code 1, so it fits in a cron job or a CI step after archiving. `--quick` checks the checksums only, without rebuilding the log (much faster on big archives).
+
+### 11.3 Getting the original back: `decompress`
+
+```bash
+logcompressor decompress logs/compressed/demo/demo.lzar               # writes logs/compressed/demo/demo.log
+logcompressor decompress logs/compressed/demo/demo.lzar -o demo.log   # anywhere you like
+logcompressor decompress logs/compressed/demo/demo.lzar -o - | less   # to stdout
+```
+
+The output is identical to the file you compressed, byte for byte: line endings (`\r\n` too), blank lines, bytes that are not valid UTF-8 and a missing final newline are all kept. `decompress` compares the result with the checksum stored in the archive; if they differ it exits with code 1 and deletes what it wrote. It refuses to overwrite an existing file unless you add `--force`. Piping into `head` or `grep -m 1` is fine: when the reader stops, `decompress` stops quietly.
+
+Archives written by logcompressor 0.x (timestamped folders of `.lzstd` files) did not record the line order. `search` still reads them, but `decompress`, `verify` and `info` refuse them with a message saying so: compress the original log again to get an archive you can restore.
+
+## 12. Cheatsheet
 
 ```bash
 # Setup
@@ -557,6 +608,12 @@ logcompressor search "panic" --stdout | jq '.metadata'               # pipe to j
 
 # Web viewer
 logcompressor serve --port 8081
+
+# Archives
+logcompressor info logs/compressed/app.lzar --templates 10           # what is inside
+logcompressor verify logs/compressed/*.lzar                          # check for damage
+logcompressor decompress logs/compressed/app.lzar -o app.log         # original file back
+logcompressor decompress logs/compressed/app.lzar -o - | grep panic  # to stdout
 ```
 
 That's all you need for 95% of daily work. For internals, edge cases and the full configuration reference, the in-CLI `--help` on every subcommand is your friend:
